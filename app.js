@@ -36,7 +36,8 @@ const state = {
   elo: Number(localStorage.getItem('gomoku-elo') || 1200),
   roomCode: '',
   puzzleMovesLeft: puzzle.limit,
-  aiThinking: false
+  aiThinking: false,
+  deferredInstallPrompt: null
 };
 
 const el = {
@@ -51,6 +52,7 @@ const el = {
   forbiddenToggle: document.getElementById('forbiddenToggle'),
   roomCode: document.getElementById('roomCode'),
   copyRoomBtn: document.getElementById('copyRoomBtn'),
+  installBtn: document.getElementById('installBtn'),
   newGameBtn: document.getElementById('newGameBtn'),
   undoBtn: document.getElementById('undoBtn'),
   resignBtn: document.getElementById('resignBtn'),
@@ -461,6 +463,31 @@ function makeRoomCode() {
 }
 
 function bindEvents() {
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    state.deferredInstallPrompt = event;
+    el.installBtn.hidden = false;
+    showToast('可以点击“添加到桌面”安装应用');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    state.deferredInstallPrompt = null;
+    el.installBtn.hidden = true;
+    showToast('已添加到桌面');
+  });
+
+  el.installBtn.addEventListener('click', async () => {
+    if (!state.deferredInstallPrompt) {
+      showToast('当前浏览器暂未提供安装入口，请使用 Chrome/Edge 的菜单添加');
+      return;
+    }
+    state.deferredInstallPrompt.prompt();
+    const choice = await state.deferredInstallPrompt.userChoice;
+    state.deferredInstallPrompt = null;
+    el.installBtn.hidden = true;
+    showToast(choice.outcome === 'accepted' ? '正在添加到桌面' : '已取消添加');
+  });
+
   document.querySelectorAll('.mode-card').forEach(card => {
     card.addEventListener('click', () => {
       document.querySelectorAll('.mode-card').forEach(item => item.classList.remove('active'));

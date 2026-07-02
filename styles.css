@@ -360,6 +360,10 @@ select {
   margin-top: 18px;
 }
 
+.action-row:has(.install-btn:not([hidden])) {
+  grid-template-columns: repeat(5, 1fr);
+}
+
 .action-row button, .ghost-btn {
   border-radius: 999px;
   padding: 12px 14px;
@@ -367,6 +371,19 @@ select {
   border: 1px solid rgba(123,77,42,.32);
   font-weight: 800;
 }
+
+.action-row .install-btn {
+  background: linear-gradient(135deg, var(--cinnabar), #d49a65);
+  color: #fff8e9;
+  border-color: rgba(184, 74, 50, .64);
+  box-shadow: 0 12px 28px rgba(184, 74, 50, .24);
+}
+
+.action-row .install-btn::before {
+  content: "↧ ";
+  font-weight: 900;
+}
+
 .action-row button:hover, .ghost-btn:hover { background: rgba(184,74,50,.14); }
 
 .elo-row {
@@ -450,6 +467,8 @@ select {
   .mode-grid { grid-template-columns: 1fr 1fr; }
   .match-ribbon { grid-template-columns: 1fr; }
   .action-row { grid-template-columns: 1fr 1fr; }
+  .action-row:has(.install-btn:not([hidden])) { grid-template-columns: 1fr 1fr; }
+  .action-row .install-btn { grid-column: 1 / -1; }
   .panel, .board-stage { border-radius: 18px; }
   .board { border-radius: 18px; }
 }
