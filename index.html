@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7B4D2A" />
+  <meta name="description" content="弈定乾坤：新国风五子棋 PWA，支持 AI 演练、排位模拟、好友约战与残局挑战。" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.png" type="image/png" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>弈定乾坤：五子棋</title>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">全平台休闲竞技棋牌游戏 · PWA 原型</p>
+      <h1>弈定乾坤</h1>
+      <p class="hero-copy">一局十五路，落子见山河。保留传统五子棋的纯粹对抗，加入 AI 演练、排位禁手、好友房与残局破局。</p>
+    </div>
+    <div class="seal" aria-label="五子棋印章">五<br>子</div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="panel left-panel" aria-label="玩法模式">
+      <section>
+        <h2>玩法矩阵</h2>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-card active" data-mode="ai">
+            <span>单机对战</span><small>AI 演练 · 四档棋力</small>
+          </button>
+          <button class="mode-card" data-mode="ranked">
+            <span>天梯排位</span><small>ELO 模拟 · 禁手开启</small>
+          </button>
+          <button class="mode-card" data-mode="friend">
+            <span>好友约战</span><small>6 位房间码 · 同屏对弈</small>
+          </button>
+          <button class="mode-card" data-mode="puzzle">
+            <span>残局挑战</span><small>限定步数 · 寻找胜法</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="controls-block">
+        <label for="difficulty">AI 棋力</label>
+        <select id="difficulty">
+          <option value="0">初学棋童</option>
+          <option value="1" selected>街头棋客</option>
+          <option value="2">省队教练</option>
+          <option value="3">九段大师</option>
+        </select>
+
+        <label class="toggle-row">
+          <input id="forbiddenToggle" type="checkbox" />
+          <span>启用黑棋禁手模拟</span>
+        </label>
+
+        <div class="room-box">
+          <span>房间码</span>
+          <strong id="roomCode">——</strong>
+          <button id="copyRoomBtn" class="ghost-btn" type="button">复制邀请</button>
+        </div>
+      </section>
+
+      <section class="rule-note" id="modeDescription">
+        <h2>当前规则</h2>
+        <p>单机对战完整可玩。你执黑先手，白棋由 AI 根据所选棋力自动应手。</p>
+      </section>
+    </aside>
+
+    <section class="board-stage" aria-label="五子棋棋盘">
+      <div class="match-ribbon">
+        <div>
+          <span class="muted">当前手番</span>
+          <strong id="turnLabel">黑棋落子</strong>
+        </div>
+        <div>
+          <span class="muted">局势</span>
+          <strong id="statusLabel">对局开始</strong>
+        </div>
+        <div>
+          <span class="muted">步数</span>
+          <strong id="moveCount">0</strong>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="15乘15五子棋棋盘"></div>
+        <div id="lens" class="lens" aria-hidden="true"></div>
+      </div>
+
+      <div class="action-row">
+        <button id="newGameBtn" type="button">新开一局</button>
+        <button id="undoBtn" type="button">悔棋</button>
+        <button id="resignBtn" type="button">认输</button>
+        <button id="copySgfBtn" type="button">复制棋谱</button>
+      </div>
+    </section>
+
+    <aside class="panel right-panel" aria-label="战况与棋谱">
+      <section class="rank-card">
+        <h2>赛季天梯</h2>
+        <div class="elo-row"><span>本地 ELO</span><strong id="eloValue">1200</strong></div>
+        <ol class="rank-ladder">
+          <li class="active">青铜棋童</li>
+          <li>白银棋客</li>
+          <li>黄金棋师</li>
+          <li>铂金棋王</li>
+          <li>钻石棋圣</li>
+          <li>最强王者</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>棋谱馆</h2>
+        <div id="history" class="history" aria-live="polite"></div>
+      </section>
+
+      <section class="algorithm-note">
+        <h2>AI 引擎说明</h2>
+        <p>当前版本采用轻量启发式评分：胜点、堵点、活四、冲四、活三、中心权重。高阶难度加入一层攻防预判，保留后续接入 Minimax、Alpha-Beta 与 Zobrist 的接口方向。</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

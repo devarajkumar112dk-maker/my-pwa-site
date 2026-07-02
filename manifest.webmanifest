@@ -1,0 +1,27 @@
+{
+  "name": "弈定乾坤：五子棋",
+  "short_name": "弈定乾坤",
+  "description": "新国风五子棋 PWA，支持 AI 演练、排位模拟、好友约战与残局挑战。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F0E4",
+  "theme_color": "#7B4D2A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "lang": "zh-CN"
+}
